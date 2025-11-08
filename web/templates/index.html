@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Evaluator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Password Strength Evaluator</h1>
+            <p class="subtitle">Check your password strength with real-time analysis</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <input
+                        type="password"
+                        id="password-input"
+                        placeholder="Enter your password..."
+                        autocomplete="off"
+                    >
+                    <button id="toggle-visibility" class="toggle-btn" title="Show/Hide Password">
+                        👁️
+                    </button>
+                </div>
+                <div class="password-display">
+                    <span id="password-chars"></span>
+                </div>
+            </div>
+
+            <div class="strength-indicator">
+                <div class="strength-header">
+                    <span id="strength-icon">🔒</span>
+                    <h2 id="strength-level">Enter a password</h2>
+                    <span id="strength-score"></span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p id="strength-description" class="description">
+                    Enter a password to see its strength
+                </p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">📊</div>
+                    <div class="metric-content">
+                        <h3>Entropy</h3>
+                        <p id="entropy-value" class="metric-value">0 bits</p>
+                        <span class="metric-label">Randomness measure</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">⏱️</div>
+                    <div class="metric-content">
+                        <h3>Time to Crack</h3>
+                        <p id="time-to-crack" class="metric-value">N/A</p>
+                        <span class="metric-label">Estimated brute-force time</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">🔤</div>
+                    <div class="metric-content">
+                        <h3>Length</h3>
+                        <p id="length-value" class="metric-value">0 characters</p>
+                        <span class="metric-label">12+ recommended</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">🎨</div>
+                    <div class="metric-content">
+                        <h3>Character Variety</h3>
+                        <div id="variety-badges" class="variety-badges"></div>
+                        <span class="metric-label">Character types used</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="patterns-section" class="section" style="display: none;">
+                <h3>⚠️ Detected Patterns</h3>
+                <div id="patterns-list" class="patterns-list"></div>
+            </div>
+
+            <div id="suggestions-section" class="section">
+                <h3>💡 Suggestions for Improvement</h3>
+                <ul id="suggestions-list" class="suggestions-list"></ul>
+            </div>
+
+            <div class="info-section">
+                <h3>📚 Password Best Practices</h3>
+                <div class="best-practices">
+                    <div class="practice-item">
+                        <span class="practice-icon">✅</span>
+                        <span>Use at least 12 characters</span>
+                    </div>
+                    <div class="practice-item">
+                        <span class="practice-icon">✅</span>
+                        <span>Mix uppercase, lowercase, numbers, and symbols</span>
+                    </div>
+                    <div class="practice-item">
+                        <span class="practice-icon">✅</span>
+                        <span>Avoid dictionary words and common patterns</span>
+                    </div>
+                    <div class="practice-item">
+                        <span class="practice-icon">✅</span>
+                        <span>Don't use personal information</span>
+                    </div>
+                    <div class="practice-item">
+                        <span class="practice-icon">✅</span>
+                        <span>Use unique passwords for each account</span>
+                    </div>
+                    <div class="practice-item">
+                        <span class="practice-icon">✅</span>
+                        <span>Consider using a passphrase or password manager</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>
+                🔒 Your password is never sent to any server or stored anywhere.
+                All analysis happens locally in your browser.
+            </p>
+            <p class="footer-note">
+                Built with mathematical logic, entropy calculation, and pattern detection
+            </p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
